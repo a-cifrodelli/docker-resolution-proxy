@@ -1,0 +1,32 @@
+[Unit]
+Description=Docker Event Monitor Script
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=__INSTALL_DIR__
+# Point to the python executable inside the venv
+ExecStart=__INSTALL_DIR__/venv/bin/python __INSTALL_DIR__/monitor.py
+
+# Restart automatically if it crashes
+Restart=always
+RestartSec=5
+
+# User should be root to modify /etc/hosts
+User=root
+
+# Environment variables if needed (e.g., buffering)
+Environment=PYTHONUNBUFFERED=1
+
+# Security Hardening
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+PrivateTmp=true
+ReadWritePaths=/etc/hosts /etc/hosts.bak /var/run/docker.sock /run/docker.sock
+
+[Install]
+WantedBy=multi-user.target
